@@ -37,14 +37,13 @@ int main() {
             }
 
             if (found) {
-                printf("%s = %d\n", s, i);
                 ans+=i;
                 break;
             }
         }
     }
 
-    cout<<"Total: "<<ans;
+    cout<<ans;
 
     fclose(file);
     return 0;

@@ -42,11 +42,12 @@ int main() {
         }
 
         if (found) {
-            printf("%s = %d\n", s, i);
             ans+=i;
             break;
         }
     }
+
+    cout<<ans;
 
     fclose(file);
     return 0;
