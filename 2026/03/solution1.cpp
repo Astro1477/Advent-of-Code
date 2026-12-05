@@ -1,21 +1,17 @@
 #include <iostream>
+#include <fstream>
 #include <vector>
-#include <string.h>
 
 using namespace std;
 
 int main() {
-    FILE *file = fopen("input.txt", "r");
+    ifstream file("input.txt");
 
-    vector <vector <char>> grid;
+    vector <string> grid;
 
-    char line[1000];
-    while (fscanf(file, "%s", line) == 1) {
-        vector <char> row;
-        for (int i=0; i<strlen(line); i++) {
-            row.push_back(line[i]);
-        }
-        grid.push_back(row);
+    string line;
+    while (file >> line) {
+        grid.push_back(line);
     }
 
     int ans = 0;
@@ -32,6 +28,5 @@ int main() {
 
     cout<<ans;
 
-    fclose(file);
     return 0;
 }
