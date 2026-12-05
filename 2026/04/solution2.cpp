@@ -1,46 +1,38 @@
 #include <iostream>
 #include <vector>
-#include <string.h>
+#include <fstream>
 
 using namespace std;
 
 int main() {
-    FILE *file = fopen("input.txt", "r");
+    ifstream file("input.txt");
 
     int ans = 0;
 
-    char c; char s[1000000];
-    int curr_idx = 0;
-    vector <int> pos;
-
-    while (fscanf(file, "%c", &c) == 1) {
-        if (c == '\n') {continue;}
-        s[curr_idx] = c;
-        if (c != '?') {pos.push_back(curr_idx);}
-        curr_idx++;
+    string final = "";
+    string s;
+    while (file >> s) {
+        final += s;
     }
 
-    s[curr_idx] = '\0';
-
-    for (int i=1; i<=curr_idx; i++) {
-        int mod_res[pos.size()];
-
-        for (int j=0; j<pos.size(); j++) {
-            mod_res[j] = pos[j] % i;
+    vector <int> pos;
+    for (int i=0; i<final.size(); i++) {
+        if (final[i] != '?') {
+            pos.push_back(i);
         }
-            
+    }
+
+    for (int i=1; i<=final.size(); i++) {
         int found = 1;
-
+        vector <int> seen(final.size(), -1);
+        
         for (int j=0; j<pos.size(); j++) {
-            for (int k=j+1; k<pos.size(); k++) {
-                if (mod_res[j] == mod_res[k] && s[pos[j]] != s[pos[k]]) {
-                    found = 0;
-                    break;
-                }
+            if (seen[pos[j] % i] != -1 && final[seen[pos[j] % i]] != final[pos[j]]) {
+                found = 0;
+                break;
             }
-            if (!found) {break;}
+            seen[pos[j] % i] = pos[j];
         }
-
         if (found) {
             ans+=i;
             break;
@@ -49,6 +41,5 @@ int main() {
 
     cout<<ans;
 
-    fclose(file);
     return 0;
 }
