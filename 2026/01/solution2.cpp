@@ -1,15 +1,18 @@
 #include <iostream>
+#include <fstream>
 
 using namespace std;
 
 int main() {
     int fq[1000] = {};
 
-    FILE *file =  fopen("input.txt", "r");
+    ifstream file("input.txt");
+
     int x;
-    while (fscanf(file, "%d", &x) == 1) {
+    while (file >> x) {
         fq[x]++;
     }
+
     int a = 0, b = 0, c = 0;
     int d, e, f;
     for (int i=0; i<1000; i++) {
@@ -27,8 +30,7 @@ int main() {
         }
     }
 
-    cout<<d<<" x "<<e<<" x "<<f<<" = "<<d*e*f;
+    cout<<d*e*f;
 
-    fclose(file);
     return 0;
 }
