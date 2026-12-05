@@ -1,5 +1,5 @@
 #include <iostream>
-#include <string.h>
+#include <fstream>
 
 using namespace std;
 
@@ -12,12 +12,14 @@ int main() {
     pos['b'-'a'] = 4;
     pos['v'-'a'] = 5;
 
-    FILE *file = fopen("input.txt", "r");
-    char s[1000]; fscanf(file, "%s", s);
+    ifstream file("input.txt");
+
+    string s;
+    file >> s;
 
     int fq[26] = {};
-    char new_s[strlen(s)];
-    for (int i=0; i<strlen(s); i++) {
+    char new_s[s.size()];
+    for (int i=0; i<s.size(); i++) {
         fq[s[i] - 'a']++;
     }
 
@@ -32,7 +34,7 @@ int main() {
 
     int curr = 0, ans = 0;
 
-    for (int i=0; i<strlen(s); i++) {
+    for (int i=0; i<s.size(); i++) {
         int target = pos[new_s[i]-'a'];
         if (target > curr) {
             ans += target - curr;
@@ -45,6 +47,5 @@ int main() {
 
     cout<<ans;
 
-    fclose(file);
     return 0;
 }
