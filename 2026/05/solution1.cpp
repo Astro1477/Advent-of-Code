@@ -50,28 +50,30 @@ int main() {
         cmds.push_back(word);
     }
 
-    cmds.push_back("X");
-    cmds.push_back("X");
+    int ans = 0;
+    int visited[10000] = {0};
+    int queue[10000];
+    int front = 0;
+    int rear = 0;
+    int level = 0;
 
-    int fq[1000] = {0};
+    queue[rear++] = 0;
+    visited[0] = 1;
 
-    for (int i=0; i<cmds.size(); i++) {
-        for (int j=0; j<cmds.size(); j++) {
-            for (int k=0; k<cmds.size(); k++) {
-                int curr = 0;
-                curr = button(curr, cmds[i]);
-                curr = button(curr, cmds[j]);
-                curr = button(curr, cmds[k]);
-                fq[curr] = 1;
+    while (front < rear && level < 3) {
+        int level_end = rear;
+        while (front < level_end) {
+            int curr = queue[front++];
+            for (int j=0; j<cmds.size(); j++) {
+                int res = button(curr, cmds[j]);
+                if (!visited[res]) {
+                    queue[rear++] = res;
+                    visited[res] = 1;
+                    ans += res;
+                }
             }
         }
-    }
-
-    int ans = 0;
-    for (int i=0; i<1000; i++) {
-        if (fq[i]) {
-            ans+=i;
-        }
+        level++;
     }
 
     cout<<ans;

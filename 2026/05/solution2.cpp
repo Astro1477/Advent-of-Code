@@ -50,30 +50,29 @@ int main() {
         cmds.push_back(word);
     }
 
-    int fq[10000] = {0};
-    int found = 0;
+    int ans = 0;
+    int visited[10000] = {0};
+    int queue[10000];
+    int front = 0;
+    int rear = 0;
 
-    fq[0] = 1;
+    queue[rear++] = 0;
+    visited[0] = 1;
 
-    do {
-        found = 0;
-        for (int i=0; i<cmds.size(); i++) {
-            for (int j=0; j<10000; j++) {
-                if (fq[j]) {
-                    int newval = button(j, cmds[i]);
-                    if (newval < 10000 && !fq[newval]) {
-                        fq[newval] = 1;
-                        found = 1;
-                    }
+    while (front < rear) {
+        int level_end = rear;
+        while (front < level_end) {
+            int found = 0;
+            int curr = queue[front++];
+            for (int j=0; j<cmds.size(); j++) {
+                int res = button(curr, cmds[j]);
+                if (res < 10000 && !visited[res]) {
+                    found = 1;
+                    queue[rear++] = res;
+                    visited[res] = 1;
+                    ans += res;
                 }
             }
-        }
-    } while (found);
-
-    int ans = 0;
-    for (int i=0; i<10000; i++) {
-        if (fq[i]) {
-            ans+=i;
         }
     }
 
